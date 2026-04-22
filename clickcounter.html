@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    main{
+        background-color: aqua;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        min-height: 100vh;
+
+        button{
+            background-color: antiquewhite;
+            color: black;
+            padding: 8px 10px;
+            border-radius: 20px;
+
+
+
+        }
+    }
+</style>
+<body>
+    <main>
+        <h1 id="messageTxt">Counter Clicks</h1>
+        <h1 id="counterTxt">0</h1>
+        <button onclick="clickHandler()">Click Here</button>
+    </main>
+
+    <script>
+        let clickCounter = 0;
+        let messageTxt = document.querySelector("#messageTxt")
+        let counterTxt = document.querySelector("#counterTxt")
+
+        function clickHandler(){
+            clickCounter++;
+            counterTxt.innerHTML = clickCounter;
+            console.log(clickCounter);
+
+            if(clickCounter <=5) {
+                messageTxt.innerHTML = "Less than or equal to 5"
+            } else if ( clickCounter >= 6 && clickCounter <=10){
+                messageTxt.innerHTML = "Less than or equal to 10"
+            } else if ( clickCounter >= 11 && clickCounter <=15){
+                messageTxt.innerHTML = "More than 10"
+            } else {
+                messageTxt.innerHTML = "Less than or equal to 10"
+            }
+        }
+
+    </script>
+
+
+</body>
+</html>
